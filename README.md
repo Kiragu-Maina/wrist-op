@@ -75,7 +75,9 @@ Check server logs
 
 ### 1. Install the app
 
-There is no Play Store listing yet, so build it from source. You need JDK 17 and the Android SDK.
+Download the latest APK from the [Releases page](https://github.com/Kiragu-Maina/wrist-op/releases/latest) and open it on your phone. Android will ask you to allow installs from your browser or file manager. There is no Play Store listing yet.
+
+Or build it from source. You need JDK 17 and the Android SDK.
 
 ```bash
 git clone https://github.com/Kiragu-Maina/wrist-op.git
@@ -83,6 +85,8 @@ cd wrist-op/android
 ./gradlew assembleDebug
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 ```
+
+A build from source is signed with a different key from the released APK, so Android will not install one over the other. Uninstall first if you switch.
 
 ### 2. Grant access
 
@@ -189,7 +193,10 @@ Chat apps re-post unread notifications when anything changes. WristOp tracks the
 cd android
 ./gradlew testDebugUnitTest   # rules engine unit tests
 ./gradlew assembleDebug       # debug APK
+./gradlew assembleRelease     # release APK, unsigned unless you set up a key
 ```
+
+To sign release builds, create `~/.config/wrist-op/keystore.properties` with `storeFile`, `storePassword`, `keyAlias` and `keyPassword`, or point `WRISTOP_KEYSTORE_PROPERTIES` at such a file.
 
 Requirements: JDK 17, Android SDK 35, Android 10 or newer on the phone.
 
