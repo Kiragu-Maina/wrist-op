@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">WristOp</string>
+    <string name="listener_service_name">WristOp Gatekeeper</string>
+    <string name="shortcut_focus">Focus mode</string>
+    <string name="shortcut_normal">Normal mode</string>
+    <string name="shortcut_sleep">Sleep mode</string>
+</resources>

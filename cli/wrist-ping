@@ -1,0 +1,112 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# wrist-ping: Send a curated, high-signal ping to WristOp via ntfy.
+# Works on macOS (local dev, coding agents) and Linux servers (prod alerts).
+#
+# Usage:
+#   wrist-ping "Build done" "Check terminal"
+#   wrist-ping --critical "Acme RADIUS down" "Check server logs"
+#   wrist-ping --tag radius --critical "MikroTik offline" "Node 14 unreachable"
+
+CONFIG_FILE="${WRISTOP_CONFIG:-$HOME/.config/wrist-op/config.env}"
+if [[ -f "$CONFIG_FILE" ]]; then
+  # shellcheck disable=SC1090
+  source "$CONFIG_FILE"
+fi
+
+SERVER="${WRISTOP_NTFY_SERVER:-https://ntfy.sh}"
+TOPIC="${WRISTOP_NTFY_TOPIC:-}"
+TOKEN="${WRISTOP_NTFY_TOKEN:-}"
+
+TIER="intentional"
+TAG="dev"
+TAG_EXPLICIT=0
+
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    -c|--critical)
+      TIER="critical"
+      if [[ "$TAG_EXPLICIT" -eq 0 ]]; then
+        TAG="ops"
+      fi
+      shift
+      ;;
+    -r|--routine)
+      TIER="intentional"
+      if [[ "$TAG_EXPLICIT" -eq 0 ]]; then
+        TAG="routine"
+      fi
+      shift
+      ;;
+    -t|--tag)
+      TAG="${2:?Missing value for --tag}"
+      TAG_EXPLICIT=1
+      shift 2
+      ;;
+    -h|--help)
+      cat <<'EOF'
+Usage: wrist-ping [OPTIONS] <TITLE> [MESSAGE]
+
+Options:
+  -c, --critical     Send as CRITICAL (bypasses Focus mode & 6/day budget; still 5m deduped)
+  -r, --routine      Tag as a routine nudge (INTENTIONAL tier)
+  -t, --tag <TAG>    Custom short tag (default: dev, or ops with --critical)
+  -h, --help         Show this help
+
+Environment / ~/.config/wrist-op/config.env:
+  WRISTOP_NTFY_TOPIC   Required. Hard-to-guess private ntfy topic name.
+  WRISTOP_NTFY_SERVER  Optional. Defaults to https://ntfy.sh
+  WRISTOP_NTFY_TOKEN   Optional. Bearer token if using an authenticated / self-hosted ntfy.
+EOF
+      exit 0
+      ;;
+    --)
+      shift
+      break
+      ;;
+    -*)
+      echo "Unknown option: $1" >&2
+      exit 2
+      ;;
+    *)
+      break
+      ;;
+  esac
+done
+
+if [[ -z "$TOPIC" ]]; then
+  echo "Error: WRISTOP_NTFY_TOPIC is not set." >&2
+  echo "Set it in $CONFIG_FILE or export WRISTOP_NTFY_TOPIC=..." >&2
+  exit 1
+fi
+
+TITLE="${1:-WristOp Ping}"
+MSG="${2:-Action needed}"
+TAG_UPPER="$(printf '%s' "$TAG" | tr '[:lower:]' '[:upper:]')"
+
+if [[ "$TIER" == "critical" ]]; then
+  PRIORITY="urgent"
+  TAGS="critical,$TAG"
+  WIRE_TITLE="[CRIT|$TAG_UPPER] $TITLE"
+else
+  PRIORITY="default"
+  TAGS="intentional,$TAG"
+  WIRE_TITLE="[INT|$TAG_UPPER] $TITLE"
+fi
+
+CURL_ARGS=(
+  -fsS
+  --connect-timeout 5
+  --max-time 10
+  -H "Title: $WIRE_TITLE"
+  -H "Priority: $PRIORITY"
+  -H "Tags: $TAGS"
+  -d "$MSG"
+)
+
+if [[ -n "$TOKEN" ]]; then
+  CURL_ARGS+=(-H "Authorization: Bearer $TOKEN")
+fi
+
+curl "${CURL_ARGS[@]}" "${SERVER%/}/$TOPIC" >/dev/null

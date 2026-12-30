@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Clean watch bezel ring (safe-zone radius 28dp centered at 54,54) -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="#F5F3EE"
+        android:strokeWidth="3.2"
+        android:pathData="M54,26 A28,28 0 1,1 53.99,26 Z" />
+
+    <!-- Subtle cardinal ticks (12, 3, 6, 9) -->
+    <path
+        android:strokeColor="#9C988F"
+        android:strokeWidth="2.4"
+        android:strokeLineCap="round"
+        android:pathData="M54,31 L54,35.5 M77,54 L72.5,54 M54,77 L54,72.5 M31,54 L35.5,54" />
+
+    <!-- Quiet hour mark (off-white, pointing to 10) -->
+    <path
+        android:strokeColor="#F5F3EE"
+        android:strokeWidth="3.2"
+        android:strokeLineCap="round"
+        android:pathData="M54,54 L43.5,46" />
+
+    <!-- Signature Braun terracotta signal hand (pointing to 2) -->
+    <path
+        android:strokeColor="#D97736"
+        android:strokeWidth="3.6"
+        android:strokeLineCap="round"
+        android:pathData="M54,54 L67.5,41.5" />
+
+    <!-- Signal pip at 2 o'clock -->
+    <path
+        android:fillColor="#7AA874"
+        android:pathData="M71.5,37.5 m-2.6,0 a2.6,2.6 0 1,0 5.2,0 a2.6,2.6 0 1,0 -5.2,0" />
+
+    <!-- Center pivot -->
+    <path
+        android:fillColor="#F5F3EE"
+        android:pathData="M54,54 m-3.2,0 a3.2,3.2 0 1,0 6.4,0 a3.2,3.2 0 1,0 -6.4,0" />
+</vector>

@@ -1,0 +1,6 @@
+<resources>
+    <style name="Theme.WristOp" parent="android:Theme.Material.NoActionBar">
+        <item name="android:statusBarColor">#111110</item>
+        <item name="android:navigationBarColor">#111110</item>
+    </style>
+</resources>

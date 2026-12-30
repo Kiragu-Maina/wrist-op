@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="mode_focus"
+        android:enabled="true"
+        android:icon="@android:drawable/ic_lock_silent_mode"
+        android:shortcutShortLabel="@string/shortcut_focus">
+        <intent
+            android:action="com.kiragu.wristop.ACTION_SET_MODE"
+            android:targetPackage="com.kiragu.wristop"
+            android:targetClass="com.kiragu.wristop.MainActivity">
+            <extra android:name="mode" android:value="FOCUS" />
+        </intent>
+    </shortcut>
+
+    <shortcut
+        android:shortcutId="mode_normal"
+        android:enabled="true"
+        android:icon="@android:drawable/ic_lock_idle_alarm"
+        android:shortcutShortLabel="@string/shortcut_normal">
+        <intent
+            android:action="com.kiragu.wristop.ACTION_SET_MODE"
+            android:targetPackage="com.kiragu.wristop"
+            android:targetClass="com.kiragu.wristop.MainActivity">
+            <extra android:name="mode" android:value="NORMAL" />
+        </intent>
+    </shortcut>
+
+    <shortcut
+        android:shortcutId="mode_sleep"
+        android:enabled="true"
+        android:icon="@android:drawable/ic_lock_silent_mode_off"
+        android:shortcutShortLabel="@string/shortcut_sleep">
+        <intent
+            android:action="com.kiragu.wristop.ACTION_SET_MODE"
+            android:targetPackage="com.kiragu.wristop"
+            android:targetClass="com.kiragu.wristop.MainActivity">
+            <extra android:name="mode" android:value="SLEEP" />
+        </intent>
+    </shortcut>
+</shortcuts>
